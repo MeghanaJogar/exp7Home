@@ -1,0 +1,44 @@
+2. Installing Ansible on Ubuntu
+
+        Step 1: Update Your System
+
+              sudo apt update
+              sudo apt upgrade -y
+
+        Step 2: Install Ansible
+
+              sudo apt install ansible -y
+
+
+        Step 3: Create an Inventory File
+
+              nano hosts.ini
+
+         Add the following content to define the local host:
+                 [local]
+                 localhost ansible_connection=local
+
+
+        4. Save the file by pressing Ctrl+O then Enter, and exit with Ctrl+X.
+
+        nano setup.yml
+
+        3. Add the following YAML content:
+
+         ---
+         - name: Basic Server Setup
+         hosts: local
+         become: yes # Use privilege escalation (sudo)
+         tasks:
+         - name: Update apt cache
+         apt:
+         update_cache: yes
+         - name: Install curl
+         apt:
+         name: curl
+         state: present
+
+        ansible-playbook -i hosts.ini setup.yml
+
+
+
